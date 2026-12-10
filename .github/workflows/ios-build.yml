@@ -150,14 +150,15 @@ jobs:
               <key>CFBundleInfoDictionaryVersion</key><string>6.0</string>
               <key>CFBundleName</key><string>Sonic Mania</string>
               <key>CFBundlePackageType</key><string>APPL</string>
-              <key>CFBundleShortVersionString</key><string>1.0</string>
-              <key>CFBundleVersion</key><string>10</string>
+              <key>CFBundleShortVersionString</key><string>1.1</string>
+              <key>CFBundleVersion</key><string>11</string>
               <key>LSRequiresIPhoneOS</key><true/>
               <key>MinimumOSVersion</key><string>6.0</string>
               <key>UIDeviceFamily</key><array><integer>1</integer><integer>2</integer></array>
               <key>UIRequiredDeviceCapabilities</key><array><string>armv7</string></array>
               <key>UISupportedInterfaceOrientations</key><array><string>UIInterfaceOrientationLandscapeLeft</string><string>UIInterfaceOrientationLandscapeRight</string></array>
               <key>UIStatusBarHidden</key><true/>
+              <key>UIFileSharingEnabled</key><true/>
           </dict>
           </plist>
           EOF
@@ -168,7 +169,7 @@ jobs:
           cat > deb/DEBIAN/control <<'EOF'
           Package: com.rameboi.sonicmania
           Name: Sonic Mania
-          Version: 1.0
+          Version: 1.1
           Architecture: iphoneos-arm
           Description: Sonic Mania (RSDKv5) port for 32-bit iOS 6 and up
           Maintainer: RameBoi
