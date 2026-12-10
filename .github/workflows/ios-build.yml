@@ -17,7 +17,7 @@ jobs:
         run: |
           git clone --depth=1 https://github.com/theos/sdks
           sudo apt-get update -qq
-          sudo apt-get install -y -qq libc++-18-dev libc++abi-18-dev cmake llvm-18
+          sudo apt-get install -y -qq libc++-18-dev libc++abi-18-dev cmake llvm-18 clang-18
       - name: Put our RSDKv5 into the Mania game build
         run: |
           rm -rf Game/dependencies/RSDKv5
@@ -95,21 +95,21 @@ jobs:
           LB=/usr/lib/llvm-18/bin
           SDK=$PWD/sdks/iPhoneOS10.3.sdk
           T=armv7-apple-ios6.0
-          clang --target=$T -isysroot $SDK -w -c stubs/platver.m -o stubs/platver.o
+          clang-18 --target=$T -isysroot $SDK -w -c stubs/platver.m -o stubs/platver.o
           CF="--target=$T -isysroot $SDK -w -I$PWD/stubs -UGAME_INCLUDE_EDITOR"
           CXXF="-nostdinc++ -isystem /usr/lib/llvm-18/include/c++/v1 -fno-exceptions -fno-rtti"
           cmake -S Game -B build \
             -DCMAKE_SYSTEM_NAME=iOS -DCMAKE_OSX_SYSROOT=$SDK -DCMAKE_SYSROOT=$SDK \
             -DCMAKE_TRY_COMPILE_TARGET_TYPE=STATIC_LIBRARY \
-            -DCMAKE_C_COMPILER=clang -DCMAKE_CXX_COMPILER=clang++ \
-            -DCMAKE_OBJC_COMPILER=clang -DCMAKE_OBJCXX_COMPILER=clang++ \
+            -DCMAKE_C_COMPILER=clang-18 -DCMAKE_CXX_COMPILER=clang++-18 \
+            -DCMAKE_OBJC_COMPILER=clang-18 -DCMAKE_OBJCXX_COMPILER=clang++-18 \
             -DCMAKE_INSTALL_NAME_TOOL=/bin/true \
             -DCMAKE_AR=$LB/llvm-ar -DCMAKE_RANLIB=$LB/llvm-ranlib \
             -DCMAKE_NM=$LB/llvm-nm -DCMAKE_STRIP=$LB/llvm-strip -DCMAKE_OBJDUMP=$LB/llvm-objdump \
             -DCMAKE_C_FLAGS="$CF" -DCMAKE_CXX_FLAGS="$CF $CXXF" \
             -DCMAKE_OBJC_FLAGS="$CF" -DCMAKE_OBJCXX_FLAGS="$CF $CXXF" \
             -DCMAKE_EXE_LINKER_FLAGS="--target=$T -isysroot $SDK -fuse-ld=$GITHUB_WORKSPACE/theos/toolchain/linux/iphone/bin/ld -nostdlib -lgcc_s.1 -lobjc $PWD/stubs/platver.o -Wl,-undefined,dynamic_lookup" \
-            -DPLATFORM=iOS -DGAME_STATIC=ON -DRETRO_MOD_LOADER=$MODS -DWITH_RSDK=ON > configure.log 2>&1 || (tail -30 configure.log; exit 1)
+            -DCMAKE_POLICY_VERSION_MINIMUM=3.5 -DPLATFORM=iOS -DGAME_STATIC=ON -DRETRO_MOD_LOADER=$MODS -DWITH_RSDK=ON > configure.log 2>&1 || (tail -30 configure.log; exit 1)
           F=$(find build -path "*SDL2-static.dir/flags.make" | head -1)
           sed -i 's/-std=gnu++17//g' $F || true
           R=$(find build -path "*RetroEngine.dir/flags.make" | head -1)
