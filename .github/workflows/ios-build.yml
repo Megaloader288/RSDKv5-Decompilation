@@ -96,7 +96,7 @@ jobs:
           SDK=$PWD/sdks/iPhoneOS10.3.sdk
           T=armv7-apple-ios6.0
           clang-18 --target=$T -isysroot $SDK -w -c stubs/platver.m -o stubs/platver.o
-          CF="--target=$T -isysroot $SDK -w -I$PWD/stubs -UGAME_INCLUDE_EDITOR"
+          CF="--target=$T -isysroot $SDK -w -I$PWD/stubs -UGAME_INCLUDE_EDITOR -O2 -fno-strict-aliasing"
           CXXF="-nostdinc++ -isystem /usr/lib/llvm-18/include/c++/v1 -fno-exceptions -fno-rtti"
           cmake -S Game -B build \
             -DCMAKE_SYSTEM_NAME=iOS -DCMAKE_OSX_SYSROOT=$SDK -DCMAKE_SYSROOT=$SDK \
