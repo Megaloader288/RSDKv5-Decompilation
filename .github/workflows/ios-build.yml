@@ -3,7 +3,7 @@ on:
   push:
     branches: [ios]
 env:
-  MODS: "ON"
+  MODS: "OFF"
 jobs:
   ios-build:
     runs-on: ubuntu-latest
